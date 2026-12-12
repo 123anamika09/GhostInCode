@@ -14,5 +14,30 @@ class Solution {
         }
         //  add right remove left concept of sliding window shrinking and expanding
        return maxLen;
+
+    }
+}
+
+----------------------------------------------------
+
+
+class Solution {
+    public int lengthOfLongestSubstring(String s) {
+        // here we don't need to count every characater we just need to keep our window character unique
+        // sliding window + hashset
+        HashSet<Character> set = new HashSet<>();
+        int left = 0;
+        int maxLength =0;
+        for(int right = 0;right<s.length();right++){
+               char ch = s.charAt(right);
+               while(set.contains(ch)){
+                   set.remove(s.charAt(left));
+                   left++;
+               }
+               set.add(ch);
+               maxLength = Math.max(maxLength,right-left+1);
+
+        }
+        return maxLength;
     }
 }
