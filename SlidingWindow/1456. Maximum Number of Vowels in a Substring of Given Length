@@ -1,0 +1,26 @@
+class Solution {
+    public int maxVowels(String s, int k) {
+        char[] ch = s.toCharArray();
+        int len=0;
+        for(int i = 0;i<k;i++){
+            if(ch[i] == 'a'||ch[i]=='e'||ch[i]=='i'||ch[i]=='o'||ch[i]=='u')
+              len++;
+        }
+       int maxLen = len;
+
+       for(int right = k;right<ch.length;right++){
+        //     window move game
+        if(ch[right] == 'a'||ch[right]=='e'||ch[right]=='i'||ch[right]=='o'||ch[right]=='u'){
+              len++;
+        }
+
+        //  ab left side wale ko remove krna h q ki right se 1 add hua h
+        int left = right-k;
+        if(ch[left] == 'a'||ch[left]=='e'||ch[left]=='i'||ch[left]=='o'||ch[left]=='u'){
+              len--;
+        }
+         maxLen = Math.max(len,maxLen);
+       }
+    return maxLen;
+    }
+}
