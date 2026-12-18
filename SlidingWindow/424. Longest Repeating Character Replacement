@@ -1,0 +1,25 @@
+class Solution {
+    public int characterReplacement(String s, int k) {
+        int maxlen=0;
+        int[] freq = new int[26]; // for indexing 0 to 25  , A to Z // count character in the current window
+         int maxFreq=0;
+         int left =0;
+        for(int right = 0;right<s.length();right++){
+                //  add curr character
+                char ch = s.charAt(right);
+                freq[ch-'A']++;
+
+
+                // update maxm freqency
+                maxFreq = Math.max(maxFreq,freq[ch-'A']);
+                //  shrink if replacament exceeds k //  replacemt = window size - maxFreq
+                while(((right-left+1)-maxFreq) > k){
+                     freq[s.charAt(left)-'A']--;
+                     left++;
+                }
+                //  update maxm length od the window
+                maxlen=Math.max(maxlen,right-left+1);
+        }
+        return maxlen;
+    }
+}
